@@ -1,0 +1,38 @@
+<div class="user-profile">
+  @if (profile(); as profile) {
+    <header class="user-profile__header">
+      <img
+        class="user-profile__avatar"
+        [src]="profile.avatarUrl"
+        [alt]="profile.name + ' avatar'"
+        width="96"
+        height="96"
+      />
+      <div>
+        <h1>{{ profile.name }}</h1>
+        <p class="user-profile__role">{{ profile.role }}</p>
+      </div>
+    </header>
+
+    <dl class="user-profile__details">
+      <div class="user-profile__detail">
+        <dt>Email</dt>
+        <dd>{{ profile.email }}</dd>
+      </div>
+      <div class="user-profile__detail">
+        <dt>Department</dt>
+        <dd>{{ profile.department }}</dd>
+      </div>
+      <div class="user-profile__detail">
+        <dt>Location</dt>
+        <dd>{{ profile.location }}</dd>
+      </div>
+      <div class="user-profile__detail">
+        <dt>Joined</dt>
+        <dd>{{ profile.joinedDate }}</dd>
+      </div>
+    </dl>
+  } @else {
+    <p class="user-profile__loading">Loading profile…</p>
+  }
+</div>

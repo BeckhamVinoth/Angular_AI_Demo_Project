@@ -1,0 +1,46 @@
+<div class="dashboard">
+  <header class="dashboard__header">
+    <h1>Dashboard</h1>
+    <p>Welcome back, here's what's happening today.</p>
+  </header>
+
+  <section class="stats-grid">
+    @for (stat of stats(); track stat.label) {
+      <div class="stat-card">
+        <span class="stat-card__label">{{ stat.label }}</span>
+        <span class="stat-card__value">{{ stat.value }}</span>
+        <span class="stat-card__change" [class.up]="stat.trend === 'up'" [class.down]="stat.trend === 'down'">
+          {{ stat.change }}
+        </span>
+      </div>
+    }
+  </section>
+
+  <section class="panel">
+    <div class="panel__header">
+      <h2>Recent Activity</h2>
+    </div>
+    <table class="activity-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Action</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (activity of activities(); track activity.id) {
+          <tr>
+            <td>{{ activity.user }}</td>
+            <td>{{ activity.action }}</td>
+            <td>{{ activity.date }}</td>
+            <td>
+              <span class="badge" [class]="activity.status.toLowerCase()">{{ activity.status }}</span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

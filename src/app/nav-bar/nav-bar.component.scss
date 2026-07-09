@@ -1,0 +1,47 @@
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 2rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  &__brand {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1a1a2e;
+    text-decoration: none;
+  }
+
+  &__user-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #4b5563;
+    background: #f3f4f6;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: #e5e7eb;
+      color: #1a1a2e;
+    }
+
+    &--active {
+      background: #e0e7ff;
+      color: #4338ca;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-bar {
+    padding: 0.75rem 1rem;
+  }
+}
